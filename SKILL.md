@@ -77,6 +77,8 @@ Não gere MP4 nesta etapa, nem para conferir.
 ### Regras de movimento
 
 - **Zero easing linear.** Todo `interpolate` com easing e `extrapolate` clamp nos dois lados.
+- **Espelho:** para gerar a curva de saída a partir da de entrada (ou o contrário), inverta no tempo e troque os pontos de controle de entrada/saída (1-x, 1-y) em vez de desenhar do zero.
+- **Duração mudou depois da curva pronta:** recalcule a velocidade na mesma proporção (`nova_vel = vel_antiga / razão`, `razão = nova_duração / duração_antiga`). Só trocar o fps (`t = frame / fps`) não preserva a forma da curva.
 - **Entradas** com opacidade e deslocamento ou escala juntos. Fade sozinho é proibido.
 - **Stagger:** palavras entram com 3 a 4 quadros de diferença, cards com 4 a 5, blocos com 6. Nada entra junto.
 - **Saídas** existem e são mais rápidas que as entradas (cerca de 10 quadros contra 20).
